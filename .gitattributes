@@ -1,0 +1,4 @@
+# Keep LF everywhere: the Makefile and filelists run on Linux (VCS).
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.png binary

@@ -1,0 +1,40 @@
+﻿VCD info: dumpfile demo.vcd opened for output.
+    0.04 us  FW   reset released
+---- configure (ENABLE=0 so timing registers are writable)
+    0.07 us  FW   write TAR      = 0x00000050   target address 0x50
+    0.10 us  FW   write SCLH     = 0x00000027   SCL high = 40 clk
+    0.13 us  FW   write SCLL     = 0x0000003b   SCL low  = 60 clk  (~1 MHz SCL, short demo)
+    0.16 us  FW   write SDAH     = 0x0000000c   SDA hold = 12 clk after SCL falls
+    0.19 us  FW   write SPKLEN   = 0x00000005   glitch filter 5 clk
+    0.22 us  FW   write IMR      = 0x00000040   unmask STOP_DET interrupt
+    0.25 us  FW   write ENABLE   = 0x00000001   enable master
+---- transaction 1: write 0xA5, 0x3C to memory address 0x10
+    0.28 us  FW   write DATA_CMD = 0x00000010   write 0x10 (memory pointer)
+    0.31 us  FW   write DATA_CMD = 0x000000a5   write 0xA5
+    0.34 us  FW   write DATA_CMD = 0x0000023c   write 0x3C + STOP
+    0.85 us  BUS  START
+   10.66 us  BUS  byte 0xa0  ACK    = address 0x50 + WRITE
+   20.48 us  BUS  byte 0x10  ACK    data
+   30.29 us  BUS  byte 0xa5  ACK    data
+   40.09 us  BUS  byte 0x3c  ACK    data
+   41.67 us  BUS  STOP
+   42.39 us  FW   intr_o=1, RISR=0x00000041 -> STOP_DET, transfer finished
+   42.42 us  FW   write ICR      = 0x00000040   clear STOP_DET
+---- transaction 2: read 2 bytes back from 0x10
+   42.45 us  FW   write DATA_CMD = 0x00000010   write 0x10 (memory pointer)
+   42.45 us  BUS  START
+   42.48 us  FW   write DATA_CMD = 0x00000500   RESTART + read
+   42.51 us  FW   write DATA_CMD = 0x00000300   read + STOP
+   52.27 us  BUS  byte 0xa0  ACK    = address 0x50 + WRITE
+   62.08 us  BUS  byte 0x10  ACK    data
+   63.66 us  BUS  REPEATED START
+   73.47 us  BUS  byte 0xa1  ACK    = address 0x50 + READ
+   83.28 us  BUS  byte 0xa5  ACK    data
+   93.08 us  BUS  byte 0x3c  NACK   (master ends the read)
+   94.67 us  BUS  STOP
+   95.38 us  FW   intr_o=1, RISR=0x00000043 -> STOP_DET, transfer finished
+   95.41 us  FW   write ICR      = 0x00000040   clear STOP_DET
+   95.44 us  FW   FLR = 0x00020000 -> RX FIFO holds 2 bytes
+   95.50 us  FW   read DATA_CMD -> 0xa5, 0x3c
+=== PASS: data written over I2C came back unchanged (0xA5, 0x3C) ===
+demo_tb.sv:193: $finish called at 95730000 (1ps)

@@ -1,0 +1,31 @@
+# VCS build and run outputs
+sim/csrc/
+sim/simv*
+sim/*.daidir/
+sim/ucli.key
+sim/vc_hdrs.h
+sim/*.log
+sim/*.vpd
+sim/*.fsdb
+sim/*.vdb/
+sim/urgReport/
+sim/logs/
+sim/regress_out/
+sim/DVEfiles/
+sim/verdiLog/
+sim/novas*
+
+# Icarus build outputs
+*.vvp
+
+# Waveforms (regenerate with sim/demo/run_demo.ps1)
+*.vcd
+
+# Python / editors / OS
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+*.swp
