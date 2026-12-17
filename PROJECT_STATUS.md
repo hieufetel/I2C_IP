@@ -28,7 +28,7 @@ Cập nhật: 2026-12-17
 - [ ] Đưa kết quả regression + coverage vào README
 
 ### Quản lý code
-- [ ] Khởi tạo git repo
+- [x] Khởi tạo git repo, push lên GitHub: https://github.com/hieufetel/I2C_IP (public)
 - [ ] Script regression một lệnh và CI
 
 ## Cấu trúc thư mục
